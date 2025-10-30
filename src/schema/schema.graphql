@@ -1,5 +1,5 @@
 type Query {
-    users: [User!]!
+    users(last: Int): [User!]!
     user(id: ID!): User
     posts: [Post!]!
     post(id: ID!): Post

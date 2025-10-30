@@ -3,6 +3,7 @@ import { startStandaloneServer } from "@apollo/server/standalone";
 import { readFileSync } from "fs";
 import path from "path";
 import {
+    Comment,
   CreatePostInput,
   CreateUserInput,
   Post,
@@ -12,37 +13,39 @@ import {
 import { posts, users } from "./data/data";
 
 // Read the schema from the file
-const typeDefs = readFileSync(path.join(__dirname, "./schema/schema.graphql"), "utf8");
+const typeDefs = readFileSync(
+  path.join(__dirname, "./schema/schema.graphql"),
+  "utf8"
+);
 
 // Resolvers define how to fetch the types defined in our schema
 const resolvers: Resolvers = {
   Query: {
-    users: (): User[] => users,
-    user: (_: unknown, { id }: { id: String }): User | undefined =>
-      users.find((user) => user.id === id),
-    posts: (): Post[] => posts,
-    post: (_: unknown, { id }: { id: String }): Post | undefined =>
-      posts.find((post) => post.id === id),
+    users: () => users,
+    user: (_, args) => users.find((user) => user.id === args.id),
+    posts: () => posts,
+    post: (_, args) => posts.find((post) => post.id === args.id),
   },
   Mutation: {
-    createUser: (_: unknown, args: { input: CreateUserInput }): User => {
+    createUser: (_, args) => {
       const user: User = { id: String(users.length + 1), ...args.input };
       users.push(user);
       return user;
     },
-    createPost: (_: unknown, args: { input: CreatePostInput }): Post => {
+    createPost: (_, args) => {
       const post: Post = { id: String(posts.length + 1), ...args.input };
       posts.push(post);
       return post;
     },
+    // createComment: (_, args) => {
+    //     const comment: Comment = { id:  }
+    // },
   },
   User: {
-    posts: (user: User): Post[] =>
-      posts.filter((post) => post.authorId === user.id),
+    posts: (user) => posts.filter((post) => post.authorId === user.id),
   },
   Post: {
-    author: (post: Post): User | undefined =>
-      users.find((user) => user.id === post.authorId),
+    author: (post) => users.find((user) => user.id === post.authorId),
   },
 };
 

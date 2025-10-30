@@ -30,6 +30,10 @@ export interface CreatePostInput {
   authorId: String;
 }
 
+export interface CreateCommentInput {
+  text: String;
+}
+
 export interface QueryResolvers {
   // Users
   users: () => User[];
@@ -38,15 +42,31 @@ export interface QueryResolvers {
   // Posts
   posts: () => Post[];
   post: (_: unknown, args: { id: String }) => Post | undefined;
+
+  // Comments
+  comments?: () => Comment[];
+  comment?: (_: unknown, args: { id: String }) => Comment | undefined;
 }
 
 export interface MutationResolvers {
   createUser: (_: unknown, args: { input: CreateUserInput }) => User;
   createPost: (_: unknown, args: { input: CreatePostInput }) => Post;
+  createComment?: (_: unknown, args: { input: CreateCommentInput }) => Comment;
 }
+
+export interface UserResolver {
+ posts: (user: User) => Post[];
+}
+
+export interface PostResolver {
+  author: (post: Post) => User | undefined;
+}
+  
 
 export interface Resolvers {
   [key: string]: any; // Add index signature to make it compatible with IResolvers
   Query: QueryResolvers;
   Mutation: MutationResolvers;
+  User: UserResolver;
+  Post: PostResolver;
 }

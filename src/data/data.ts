@@ -11,11 +11,13 @@ export const posts: Post[] = [
     title: "First Post",
     content: "This is the first post",
     authorId: "1",
+    comments: [],
   },
   {
     id: "2",
     title: "Second Post",
     content: "This is the second post",
     authorId: "2",
+    comments: [],
   },
 ];

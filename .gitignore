@@ -23,3 +23,5 @@ dist/
 # Prisma
 /generated
 /src/generated/prisma
+
+/src/generated/prisma
